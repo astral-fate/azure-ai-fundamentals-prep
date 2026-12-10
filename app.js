@@ -61,8 +61,13 @@
       bankTag: "AI-901 (2026)",
       domain,
       topic: `${item.objective || "AI-901"} — ${item.topic || ""}`,
+      qtype: item.type || "mcq",
       question: qStr,
       options: opts,
+      statements: item.statements || null,
+      draggableItems: item.draggableItems || null,
+      targets: item.targets || null,
+      parts: item.parts || null,
       answer: String(item.correct_answer || ""),
       explanation: exp,
       legacy: false
@@ -174,7 +179,13 @@
     expBox.style.display = "none";
     expBox.innerHTML = "";
 
-    if (q.options && q.options.length) {
+    if (q.statements && q.statements.length) {
+      renderMatrix(q);
+    } else if (q.targets && q.targets.length) {
+      renderDropdownRows(q, q.targets.map((t) => ({ label: t.label, options: q.draggableItems || [], answer: t.answer })));
+    } else if (q.parts && q.parts.length) {
+      renderDropdownRows(q, q.parts.map((p) => ({ label: p.text, options: p.options || [], answer: p.answer })));
+    } else if (q.options && q.options.length) {
       q.options.forEach((opt) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
@@ -199,7 +210,60 @@
         };
         optionsBox.appendChild(btn);
       });
+    } else {
+      optionsBox.innerHTML = `<p style="color:var(--muted)">No selectable options for this item. Click <strong>Reveal Answer</strong> below.</p>`;
     }
+  }
+
+  function renderMatrix(q) {
+    const rows = q.statements.map((st, i) => ({
+      label: st.text,
+      options: ["Yes", "No"],
+      answer: st.answer
+    }));
+    renderDropdownRows(q, rows);
+  }
+
+  function renderDropdownRows(q, rows) {
+    const selects = [];
+    rows.forEach((r, i) => {
+      const rowDiv = document.createElement("div");
+      rowDiv.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;flex-wrap:wrap;";
+      const lbl = document.createElement("span");
+      lbl.style.flex = "1 1 260px";
+      lbl.textContent = `${i + 1}. ${r.label}`;
+      const sel = document.createElement("select");
+      sel.innerHTML = `<option value="">-- Select --</option>` + r.options.map((o) => `<option value="${o.replace(/"/g, "&quot;")}">${o}</option>`).join("");
+      selects.push({ sel, answer: r.answer, rowDiv });
+      rowDiv.appendChild(lbl);
+      rowDiv.appendChild(sel);
+      optionsBox.appendChild(rowDiv);
+    });
+    const checkBtn = document.createElement("button");
+    checkBtn.className = "btn primary";
+    checkBtn.textContent = "Check Answers";
+    checkBtn.style.marginTop = "8px";
+    checkBtn.onclick = () => {
+      checkBtn.disabled = true;
+      let allRight = true;
+      selects.forEach(({ sel, answer, rowDiv }) => {
+        sel.disabled = true;
+        if (sel.value.trim().toLowerCase() === String(answer).trim().toLowerCase()) {
+          rowDiv.style.borderColor = "var(--success)";
+        } else {
+          rowDiv.style.borderColor = "var(--danger)";
+          allRight = false;
+        }
+      });
+      answered++;
+      if (allRight) correctCount++;
+      const ansSummary = rows.map((r, i) => `${i + 1}: ${r.answer}`).join(" | ");
+      q.answer = ansSummary;
+      showAnswer(q);
+      const p2 = answered ? Math.round((correctCount / answered) * 100) : 0;
+      scoreText.textContent = `Score: ${correctCount} / ${answered} (${p2}%)`;
+    };
+    optionsBox.appendChild(checkBtn);
   }
 
   function showAnswer(q) {
