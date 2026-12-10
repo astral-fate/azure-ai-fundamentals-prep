@@ -19,13 +19,24 @@
   <main class="container">
     <div class="controls">
       <select id="bankSelect">
-        <option value="ai900">AI-900 Bank (1,100 Questions)</option>
-        <option value="ai901">AI-901 Bank (563 Questions)</option>
+        <option value="ai901">2026 Updated: AI-901 Active Exam (563 Qs)</option>
+        <option value="combined2026">2026 High-Relevance Combined (AI-901 + Modern AI-900)</option>
+        <option value="ai900">Classic AI-900 Bank (1,100 Qs)</option>
       </select>
-      <select id="topicSelect">
-        <option value="ALL">All Topics / Sources</option>
+      <select id="domainSelect">
+        <option value="ALL">All 5 Official Domains</option>
+        <option value="Responsible AI & Workloads">1. Responsible AI &amp; Workloads</option>
+        <option value="Machine Learning">2. Machine Learning &amp; Metrics</option>
+        <option value="Computer Vision">3. Computer Vision &amp; OCR</option>
+        <option value="NLP & Speech">4. NLP, Speech &amp; Documents</option>
+        <option value="GenAI & Foundry">5. GenAI, LLMs &amp; Microsoft Foundry (2026 Core)</option>
       </select>
-      <input type="text" id="searchInput" placeholder="Search keyword (e.g. Recall, OCR, Foundry)..." />
+      <select id="extraFilter">
+        <option value="ALL">All Questions</option>
+        <option value="EXPLAINED">Only With Explanations</option>
+        <option value="NO_LEGACY">Hide Retired Services (QnA Maker / LUIS)</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search keyword (e.g. Foundry, Recall, RAG)..." />
       <button class="btn primary" id="examModeBtn">Start 45-Q Timed Exam</button>
       <button class="btn" id="shuffleBtn">Shuffle</button>
     </div>
