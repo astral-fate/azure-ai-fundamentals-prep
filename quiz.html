@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCQ Simulator — Azure AI Fundamentals (AI-900 & AI-901)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">Azure AI Fundamentals (AI-900 / AI-901)</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study Guide</a>
+      <a href="quiz.html" class="active">MCQ Simulator</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="controls">
+      <select id="bankSelect">
+        <option value="ai900">AI-900 Bank (1,100 Questions)</option>
+        <option value="ai901">AI-901 Bank (563 Questions)</option>
+      </select>
+      <select id="topicSelect">
+        <option value="ALL">All Topics / Sources</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search keyword (e.g. Recall, OCR, Foundry)..." />
+      <button class="btn primary" id="examModeBtn">Start 45-Q Timed Exam</button>
+      <button class="btn" id="shuffleBtn">Shuffle</button>
+    </div>
+
+    <div class="stats-bar">
+      <div id="progressText">Question 1 of 1</div>
+      <div id="scoreText">Score: 0 / 0 (0%)</div>
+      <div id="timerText"></div>
+    </div>
+
+    <div class="q-card" id="questionCard">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-text" id="qText">Loading questions...</div>
+      <div class="options" id="optionsBox"></div>
+      <div class="explanation" id="expBox" style="display:none;"></div>
+      <div class="btn-row" style="margin-top:20px;">
+        <button class="btn" id="prevBtn">← Previous</button>
+        <button class="btn primary" id="nextBtn">Next →</button>
+        <button class="btn" id="revealBtn">Reveal Answer</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="data/ai900.js"></script>
+  <script src="data/ai901.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

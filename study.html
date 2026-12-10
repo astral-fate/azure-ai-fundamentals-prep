@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Guide — Azure AI Fundamentals (AI-900 & AI-901)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">Azure AI Fundamentals (AI-900 / AI-901)</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="study.html" class="active">Study Guide</a>
+      <a href="quiz.html">MCQ Simulator</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">All 5 Exam Domains • AI-900 & AI-901</span>
+      <h1>Comprehensive Study Guide</h1>
+      <p>High-yield tables, formulas, and exam traps for Microsoft Certified: Azure AI Fundamentals (Passing Score: 700/1000).</p>
+    </section>
+
+    <section class="study-section">
+      <h2>1. AI Workloads &amp; Responsible AI</h2>
+      <table>
+        <tr><th>Principle</th><th>Core Meaning</th><th>Exam Scenario</th></tr>
+        <tr><td><strong>Fairness</strong></td><td>No demographic/gender/racial bias</td><td>Loan model must treat all applicants equitably</td></tr>
+        <tr><td><strong>Reliability &amp; Safety</strong></td><td>Consistent, safe under normal &amp; edge cases</td><td>Autonomous car / medical AI error handling</td></tr>
+        <tr><td><strong>Privacy &amp; Security</strong></td><td>Protect PII, RBAC, encryption</td><td>Anonymizing patient records, least privilege</td></tr>
+        <tr><td><strong>Inclusiveness</strong></td><td>Accessible to all abilities</td><td>Screen readers, alt-text, captions, multilingual UI</td></tr>
+        <tr><td><strong>Transparency</strong></td><td>Explainable &amp; users know it's AI</td><td>Explaining why a loan was denied; bot disclosure</td></tr>
+        <tr><td><strong>Accountability</strong></td><td>Humans remain answerable</td><td>Governance frameworks &amp; human oversight</td></tr>
+      </table>
+    </section>
+
+    <section class="study-section">
+      <h2>2. Machine Learning on Azure</h2>
+      <table>
+        <tr><th>Type</th><th>Supervised?</th><th>Target</th><th>Example</th></tr>
+        <tr><td><strong>Regression</strong></td><td>Supervised</td><td>Continuous number</td><td>Predict house/car price, units sold</td></tr>
+        <tr><td><strong>Binary Classification</strong></td><td>Supervised</td><td>2 classes (Yes/No)</td><td>Spam detection, diabetes positive/negative</td></tr>
+        <tr><td><strong>Multiclass Classification</strong></td><td>Supervised</td><td>3+ categories</td><td>Flower species, ticket routing</td></tr>
+        <tr><td><strong>Clustering</strong></td><td>Unsupervised</td><td>No labels</td><td>Customer segmentation ($k$-means)</td></tr>
+      </table>
+      <p><strong>Key Metrics:</strong> <strong>Precision</strong> = TP/(TP+FP) (avoid false alarms like spam); <strong>Recall</strong> = TP/(TP+FN) (don't miss positives like cancer/fraud); <strong>R²</strong> closer to 1.0 = better regression fit.</p>
+    </section>
+
+    <section class="study-section">
+      <h2>3. Computer Vision Workloads</h2>
+      <table>
+        <tr><th>Task</th><th>Output</th><th>Service</th></tr>
+        <tr><td><strong>Image Classification</strong></td><td>Single label for whole image</td><td>Azure AI Vision / Custom Vision</td></tr>
+        <tr><td><strong>Object Detection</strong></td><td>Labels + bounding boxes [x,y,w,h]</td><td>Azure AI Vision / Custom Vision</td></tr>
+        <tr><td><strong>Semantic Segmentation</strong></td><td>Per-pixel classification</td><td>Custom Vision</td></tr>
+        <tr><td><strong>OCR (Read)</strong></td><td>Printed &amp; handwritten text</td><td>Azure AI Vision Read API</td></tr>
+        <tr><td><strong>Face Detection / ID</strong></td><td>Face boxes, landmarks, verification</td><td>Azure AI Face (Limited Access)</td></tr>
+      </table>
+    </section>
+
+    <section class="study-section">
+      <h2>4. NLP, Speech &amp; Document Intelligence</h2>
+      <table>
+        <tr><th>Capability</th><th>Service</th><th>Use Case</th></tr>
+        <tr><td>Sentiment, Key Phrases, NER, Language Detection</td><td>Azure AI Language</td><td>Analyze reviews, redact PII, route tickets</td></tr>
+        <tr><td>Custom QnA &amp; CLU</td><td>Azure AI Language</td><td>FAQ bots &amp; Intent/Entity extraction</td></tr>
+        <tr><td>Text &amp; Document Translation</td><td>Azure AI Translator</td><td>Translate 100+ languages</td></tr>
+        <tr><td>STT, TTS, Speech Translation</td><td>Azure AI Speech</td><td>Live captions, voice assistants, SSML</td></tr>
+        <tr><td>Invoices, Receipts, Forms, Tables</td><td>Azure AI Document Intelligence</td><td>Structured key-value extraction</td></tr>
+      </table>
+    </section>
+
+    <section class="study-section">
+      <h2>5. Generative AI &amp; Microsoft Foundry (AI-901 Core)</h2>
+      <ul>
+        <li><strong>temperature</strong> (0–2): Low = deterministic/factual; High = creative.</li>
+        <li><strong>RAG (Retrieval-Augmented Generation):</strong> Grounds LLM responses in private data (Azure AI Search) to reduce hallucinations.</li>
+        <li><strong>Microsoft Foundry SDK:</strong> <code>AIProjectClient</code> connects to projects, model deployments, and <strong>Foundry Agents</strong>.</li>
+        <li><strong>Azure Content Understanding:</strong> Multimodal extraction from documents, images, audio, and video into structured JSON.</li>
+        <li><strong>Azure AI Content Safety:</strong> Filters Hate, Sexual, Violence, Self-Harm, and Prompt Shields against jailbreaks.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
